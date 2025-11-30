@@ -30,6 +30,23 @@ You need to add the authenticator on your authentication flow so that Keycloak r
 
 <img width="1198" height="439" alt="Screenshot 2025-11-30 at 12 03 25" src="https://github.com/user-attachments/assets/4e020177-70c3-4177-8608-26df9fb28ea4" />
 
+## Add the `/.well-known/apple-app-site-association` endpoint to the domain of your IDP:
 
+This needs to be available from the endpoint above:
 
+```
+{
+  "authsrv": {
+    "apps": [
+      "<YOURTEAM>.no.uio.WebloginSSO"
+    ]
+  },
+  "webcredentials": {
+    "apps": [
+      "<YOURTEAM>.no.uio.WebloginSSO"
+    ]
+  }
+}
+```
 
+You might want to change `no.uio.WebloginSSO` to whatever the bundle identifier of your SSO Extension. This will allow the SSO Extension to send requests to your Keycloak instance. 
