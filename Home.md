@@ -16,7 +16,7 @@ Create a non-confidential OIDC client with these characteristics:
 
 - the valid redirect uri must be `weblogin-sso://idp-login-redirect`
 - add the client scope you created, called `urn:apple:platformsso`.
-- we also recommend adding the `offline_access` scope, if it is not assigned already to this client.
+- we also recommend adding the `offline_access` scope, if it is not assigned already to this client. But add it is as `optional`.
 
 ## Enable the Required action
 
