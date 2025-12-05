@@ -18,6 +18,13 @@ Create a non-confidential OIDC client with these characteristics:
 - add the client scope you created, called `urn:apple:platformsso`.
 - we also recommend adding the `offline_access` scope, if it is not assigned already to this client. But add it is as `optional`.
 
+**Note:** If you use the `offline_access` scope, set the `Access token lifespan` under your client configuration to a higher value. This will determine how long an SSO session will last without re-authentication: 
+
+<img width="572" height="235" alt="Screenshot 2025-12-04 at 09 53 57" src="https://github.com/user-attachments/assets/5a1cd9fb-79f2-4758-b628-d55da1f60e72" />
+
+You find that configuration under Client > Your Client > Advanced.
+
+
 ## Enable the Required action
 
 On your Authentication menu, enable the Required Action so that users can see their authentication credentials on their Account menu:
