@@ -23,6 +23,7 @@ urn:apple:platformsso:auth::password-change
 urn:apple:platformsso:auth::fallback
 urn:apple:platformsso:auth::refresh
 urn:apple:platformsso:auth::create-user
+```
 
 A comprehensive list of these scopes and when they are used can be found here: https://developer.apple.com/documentation/authenticationservices/implementing-web-based-authentication#Interpret-Platform-SSO-authorization-scopes
 
