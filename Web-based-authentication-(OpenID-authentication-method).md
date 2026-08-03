@@ -120,5 +120,5 @@ Add this file to an existing (or just created) `js` folder under `resources`:
 
 ```
 
-When this is done and `AllowWebLoginPasswordSync` is set to `true` on your Extensible SSO profile, macOs will capture the user's password and synchronize with the user's.
+When this is done and `AllowWebLoginPasswordSync` is set to `true` on your Extensible SSO profile, macOs will capture the user password used on Keycloak and synchronize it to the local account.
 
