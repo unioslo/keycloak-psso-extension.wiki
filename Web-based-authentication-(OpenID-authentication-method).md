@@ -45,3 +45,80 @@ A good way to think of this is, for example, if you want the user to always use 
 The "Client scope" conditional would be configured like this: 
 
 <img width="578" height="626" alt="Screenshot 2026-07-15 at 14 29 41" src="https://github.com/user-attachments/assets/27481b18-4f5e-4835-95c5-13fea4d92424" />
+
+## Password synchronization
+
+Apple documents how password synchronization can be implemented here: https://developer.apple.com/documentation/authenticationservices/implementing-web-based-authentication#Sync-the-password
+
+For keycloak, an easy way is to add this to your custom login theme on the following files:
+
+- On `theme.properties`
+
+Add 
+
+`platform-sso.js` to your scripts configuration. For example: 
+
+`scripts=js/platform-sso.js` 
+
+- Under `resources`
+
+Add this file to an existing (or just created) `js` folder under `resources`: 
+
+```
+/*
+ * Apple Platform SSO password sync.
+ *
+ * Loaded via the `scripts=` entry in theme.properties, so it is injected into
+ * every login page without modifying login.ftl. Theme scripts run from the
+ * <head> (before the form exists), so we wait for DOMContentLoaded and attach
+ * to Keycloak's login form (id "kc-form-login").
+ */
+(function () {
+  "use strict";
+
+  function syncPasswordWithPlatformSSO() {
+    // Platform SSO is only present in Apple's managed WebViews; on any other
+    // client this is a no-op, since password sync is a supplementary feature.
+    if (!(window.apple && window.apple.platformSSO)) {
+      return;
+    }
+
+    var passwordField = document.getElementById("password");
+    if (!passwordField) {
+      return;
+    }
+
+    if (typeof window.apple.platformSSO.syncPassword === "function") {
+      window.apple.platformSSO.syncPassword(passwordField.value);
+    }
+  }
+
+  function attach() {
+    // Keycloak's login form id is "kc-form-login"; fall back to whichever form
+    // actually contains the password field, to stay robust across versions.
+    var form = document.getElementById("kc-form-login");
+    if (!form) {
+      var pw = document.getElementById("password");
+      form = pw ? pw.closest("form") : null;
+    }
+    if (!form) {
+      return;
+    }
+
+    form.addEventListener("submit", function () {
+      syncPasswordWithPlatformSSO();
+      // Form submission continues normally.
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", attach);
+  } else {
+    attach();
+  }
+})();
+
+```
+
+When this is done and `AllowWebLoginPasswordSync` is set to `true` on your Extensible SSO profile, macOs will capture the user's password and synchronize with the user's.
+
