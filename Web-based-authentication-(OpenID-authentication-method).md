@@ -13,16 +13,16 @@ To configure Keycloak to use OpenID, you need to do the following:
 
 ```
 urn:apple:platformsso
-urn:apple:platformsso:auth::auth-prompt
-urn:apple:platformsso:auth::login
-urn:apple:platformsso:auth::elevation
-urn:apple:platformsso:auth::unlock
-urn:apple:platformsso:auth::temporary-session
-urn:apple:platformsso:auth::setup-assistant
-urn:apple:platformsso:auth::password-change
-urn:apple:platformsso:auth::fallback
-urn:apple:platformsso:auth::refresh
-urn:apple:platformsso:auth::create-user
+urn:apple:platformsso:auth:auth-prompt
+urn:apple:platformsso:auth:login
+urn:apple:platformsso:auth:elevation
+urn:apple:platformsso:auth:unlock
+urn:apple:platformsso:auth:temporary-session
+urn:apple:platformsso:auth:setup-assistant
+urn:apple:platformsso:auth:password-change
+urn:apple:platformsso:auth:fallback
+urn:apple:platformsso:auth:refresh
+urn:apple:platformsso:auth:create-user
 ```
 
 A comprehensive list of these scopes and when they are used can be found here: https://developer.apple.com/documentation/authenticationservices/implementing-web-based-authentication#Interpret-Platform-SSO-authorization-scopes
