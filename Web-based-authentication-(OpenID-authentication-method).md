@@ -27,6 +27,8 @@ urn:apple:platformsso:auth:create-user
 
 A comprehensive list of these scopes and when they are used can be found here: https://developer.apple.com/documentation/authenticationservices/implementing-web-based-authentication#Interpret-Platform-SSO-authorization-scopes
 
+> Note: You only need to add these scopes if your SSO extension is configured to use them by setting the `includePlatformSSOAuthorizationScopes` to true. Our companion Weblogin SSO Extension made this option configurable.
+
 - On the "Platform Single Sign-on" tab under "Realm settings", add the client ID (name) and the credentials for this client: 
 
 
