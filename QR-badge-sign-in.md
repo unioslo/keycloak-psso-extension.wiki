@@ -140,6 +140,9 @@ Browser flow
     └── Username Password Form       ALTERNATIVE
 ```
 
+<img width="1173" height="690" alt="Screenshot 2026-10-03 at 16 28 35" src="https://github.com/user-attachments/assets/240f9eb1-c3ae-4a79-93f8-df9b66761439" />
+
+
 Order matters and it works. The badge authenticator is deliberately **not** a `CredentialValidator`, even though it validates a credential: when several `ALTERNATIVE` executions compete, `DefaultAuthenticationFlow` runs `createAuthenticationSelectionList(...).get(0)` rather than the one the admin put first, and with no user established yet `AuthenticationSelectionResolver` sorts every userless `CredentialValidator` *after* the ordinary authenticators. Had it been a `CredentialValidator`, the password form would have won every time regardless of where you put it. Staying a plain `Authenticator` keeps it in `nonCredentialExecutions`, which is in flow order.
 
 A pupil who presses "Sign in with a password instead" gets `attempted()`, which hands the flow to the next alternative without recording anything against them.
