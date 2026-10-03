@@ -1,4 +1,5 @@
-# What this is
+(introduced on version 0.52b)
+# What this is 
 
 Platform SSO's **web-based** authentication method does not only render the IdP's sign-in form at the login window. As Apple documents it, the web view also *"allows camera access for users to sign in by scanning a QR code"*, and the example Apple gives is exactly ours: *"a quick authentication method, for example for students logging in to classroom or kiosk Mac computers."*
 
