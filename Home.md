@@ -57,3 +57,14 @@ This needs to be available from the endpoint above:
 ```
 
 You might want to change `no.uio.WebloginSSO` to whatever the bundle identifier of your SSO Extension. This will allow the SSO Extension to send requests to your Keycloak instance. 
+
+# Features and topics
+
+- [Design and interaction between this extension and a PSSO Extension](Design-and-interaction-between-this-extension-and-a-PSSO-Extension)
+- [Web-based authentication (OpenID authentication method)](Web-based-authentication-(OpenID-authentication-method))
+- [Smartcard and Tap-to-Login registration](Smartcard-and-Tap-to-Login-registration)
+- [QR badge sign-in](QR-badge-sign-in)
+- [Simple Authentication for Setup Assistant](Simple-Authentication-for-Setup-Assistant)
+- [Using a Registration Token](Using-a-Registration-Token)
+- [Delivering a Kerberos TGT with the Platform SSO login response](Kerberos-TGT-delivery)
+- [API](API)
