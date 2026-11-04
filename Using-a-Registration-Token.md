@@ -45,7 +45,10 @@ In that case, we suggest that you take the following measures:
 
 - use a dummy registration token value for those exposed profiles
 - register a dummy registration token on your PSSO configurations on Keycloak
-- configure an external service that can be used to check with your MDM if a given device is "yours", ie., registered from ABM/ASM and assigned to your MDM
+- configure an external service that can be used to check with your MDM if a given device is "yours", ie., registered from ABM/ASM and assigned to your MDM:
+
+<img width="1127" height="586" alt="Screenshot 2026-11-04 at 14 54 59" src="https://github.com/user-attachments/assets/b2e45a64-972f-43db-904a-56d10fb6b2b0" />
+
 
 This way, you can be sure that only your devices can be registered into Keycloak.
 
