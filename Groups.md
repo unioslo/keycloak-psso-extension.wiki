@@ -28,12 +28,10 @@ You can find more information here: https://github.com/unioslo/weblogin-mac-sso-
 
 On Keycloak, you can configure a few options regarding this: 
 
-<img width="1088" height="210" alt="Screenshot 2026-12-18 at 12 35 26" src="https://github.com/user-attachments/assets/0f416004-59cc-4167-bfc3-e9753c0269b8" />
-
-Here, `Groups claim` is where the group information will be retrieved. Usually, it's the name of the attribute containing group membership. If you add the build in "Groups" client scope, this will be "groups".
+<img width="1087" height="165" alt="Screenshot 2026-12-18 at 12 59 05" src="https://github.com/user-attachments/assets/769f7832-a641-4021-a732-5f478dfc0112" />
 
 `Group request claim name` is the claim name the SSO extension will use to send the list of the groups to be checked. The default is `groups`.
-`Group response claim name` is the attribute name Keycloak will add the groups fetched from `Groups claim` when adding the membership information on the ID token. The default is `groups`.
+`Group response claim name` is the attribute name Keycloak will look for on the user's attributes when adding the membership information on the ID token. The default is `groups`. This means that you need to have a client scope on the `psso` client with that name. If it exists, it will be included on the ID token.
 
 If you don't touch these configurations, if the MDM is configured to request group membership, it will do so by asking for `groups`. If you have a `groups` configured on your peso client, it will get them there. If not, no information will be sent.
 
